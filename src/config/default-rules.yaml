@@ -1,0 +1,191 @@
+# 默认规则配置
+# 病历各章节的必填字段规则
+
+rules:
+  # 现病史章节
+  - id: "rule-chief-complaint"
+    chapterId: "chief-complaint"
+    chapterName: "现病史"
+    fieldId: "chief-complaint-text"
+    fieldName: "主诉"
+    condition: "empty"
+    severity: "high"
+    message: "现病史主诉不能为空"
+
+  - id: "rule-onset-time"
+    chapterId: "chief-complaint"
+    chapterName: "现病史"
+    fieldId: "onset-time"
+    fieldName: "发病时间"
+    condition: "empty"
+    severity: "medium"
+    message: "现病史发病时间未填写"
+
+  - id: "rule-current-history"
+    chapterId: "chief-complaint"
+    chapterName: "现病史"
+    fieldId: "current-history"
+    fieldName: "现病史描述"
+    condition: "min-length:10"
+    severity: "medium"
+    message: "现病史描述内容过少，请补充详细"
+
+  # 既往史章节
+  - id: "rule-past-history"
+    chapterId: "past-history"
+    chapterName: "既往史"
+    fieldId: "past-history-text"
+    fieldName: "既往史"
+    condition: "empty"
+    severity: "high"
+    message: "既往史不能为空"
+
+  - id: "rule-allergy-history"
+    chapterId: "past-history"
+    chapterName: "既往史"
+    fieldId: "allergy-history"
+    fieldName: "过敏史"
+    condition: "empty"
+    severity: "critical"
+    message: "过敏史必须填写（无过敏史请注明）"
+
+  # 体格检查章节
+  - id: "rule-vital-signs"
+    chapterId: "physical-exam"
+    chapterName: "体格检查"
+    fieldId: "vital-signs"
+    fieldName: "生命体征"
+    condition: "empty"
+    severity: "high"
+    message: "体格检查生命体征未填写"
+
+  - id: "rule-general-state"
+    chapterId: "physical-exam"
+    chapterName: "体格检查"
+    fieldId: "general-state"
+    fieldName: "一般状态"
+    condition: "empty"
+    severity: "medium"
+    message: "体格检查一般状态未填写"
+
+  - id: "rule-physical-findings"
+    chapterId: "physical-exam"
+    chapterName: "体格检查"
+    fieldId: "physical-findings"
+    fieldName: "查体所见"
+    condition: "empty"
+    severity: "high"
+    message: "体格检查查体所见未填写"
+
+  # 诊断章节
+  - id: "rule-primary-diagnosis"
+    chapterId: "diagnosis"
+    chapterName: "诊断"
+    fieldId: "primary-diagnosis"
+    fieldName: "主要诊断"
+    condition: "empty"
+    severity: "critical"
+    message: "主要诊断不能为空"
+
+  - id: "rule-diagnosis-date"
+    chapterId: "diagnosis"
+    chapterName: "诊断"
+    fieldId: "diagnosis-date"
+    fieldName: "诊断日期"
+    condition: "empty"
+    severity: "medium"
+    message: "诊断日期未填写"
+
+  # 手术记录章节
+  - id: "rule-surgery-name"
+    chapterId: "surgery"
+    chapterName: "手术记录"
+    fieldId: "surgery-name"
+    fieldName: "手术名称"
+    condition: "empty"
+    severity: "critical"
+    message: "手术记录手术名称不能为空"
+
+  - id: "rule-surgery-date"
+    chapterId: "surgery"
+    chapterName: "手术记录"
+    fieldId: "surgery-date"
+    fieldName: "手术日期"
+    condition: "empty"
+    severity: "critical"
+    message: "手术记录手术日期不能为空"
+
+  - id: "rule-surgery-team"
+    chapterId: "surgery"
+    chapterName: "手术记录"
+    fieldId: "surgery-team"
+    fieldName: "手术人员"
+    condition: "empty"
+    severity: "high"
+    message: "手术记录手术人员未填写"
+
+  - id: "rule-surgery-findings"
+    chapterId: "surgery"
+    chapterName: "手术记录"
+    fieldId: "surgery-findings"
+    fieldName: "术中所见"
+    condition: "min-length:20"
+    severity: "medium"
+    message: "手术记录术中所见描述过少"
+
+  # 医嘱章节
+  - id: "rule-doctor-advice"
+    chapterId: "doctor-advice"
+    chapterName: "医嘱"
+    fieldId: "advice-content"
+    fieldName: "医嘱内容"
+    condition: "empty"
+    severity: "high"
+    message: "医嘱内容不能为空"
+
+  - id: "rule-order-date"
+    chapterId: "doctor-advice"
+    chapterName: "医嘱"
+    fieldId: "order-date"
+    fieldName: "开医嘱时间"
+    condition: "empty"
+    severity: "medium"
+    message: "开医嘱时间未填写"
+
+  # 知情同意章节
+  - id: "rule-informed-consent"
+    chapterId: "consent"
+    chapterName: "知情同意"
+    fieldId: "consent-signed"
+    fieldName: "知情同意签署"
+    condition: "empty"
+    severity: "critical"
+    message: "知情同意书未签署"
+
+  - id: "rule-consent-date"
+    chapterId: "consent"
+    chapterName: "知情同意"
+    fieldId: "consent-date"
+    fieldName: "签署日期"
+    condition: "empty"
+    severity: "high"
+    message: "知情同意签署日期未填写"
+
+# 默认严重程度映射
+severityLevels:
+  critical:
+    label: "危急"
+    color: "red"
+    escalationTime: 30 # 分钟
+  high:
+    label: "高"
+    color: "orange"
+    escalationTime: 60
+  medium:
+    label: "中"
+    color: "yellow"
+    escalationTime: 120
+  low:
+    label: "低"
+    color: "blue"
+    escalationTime: 240
